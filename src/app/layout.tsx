@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Sidebar, MobileSidebar } from "@/components/Sidebar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -25,11 +26,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <div className="flex h-screen w-full bg-slate-50 dark:bg-slate-950">
+          <Sidebar />
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <header className="h-16 border-b bg-white dark:bg-slate-900 flex items-center px-6 md:hidden">
+              <MobileSidebar />
+              <span className="ml-4 font-bold text-lg">MoneyManager</span>
+            </header>
+            <main className="flex-1 overflow-auto">
+              {children}
+            </main>
+          </div>
+        </div>
       </body>
-    </html>
+    </html >
   );
 }
